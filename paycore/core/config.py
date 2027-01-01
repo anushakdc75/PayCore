@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     rate_limit_per_minute: int = Field(default=120, ge=1, le=100000)
     metrics_enabled: bool = True
     redis_rate_limit_enabled: bool = False
+    redis_worker_lease_enabled: bool = False
 
     @model_validator(mode="after")
     def validate_production_secrets(self):

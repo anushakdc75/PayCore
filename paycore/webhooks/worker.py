@@ -23,7 +23,7 @@ def run_once() -> dict:
     settings = get_settings()
     lock = None
     redis_client = None
-    if settings.redis_rate_limit_enabled:
+    if settings.redis_worker_lease_enabled:
         redis_client = Redis.from_url(settings.redis_url, socket_connect_timeout=0.3, socket_timeout=0.3)
         try:
             lock = redis_client.lock("paycore:webhook-worker:lease", timeout=300, blocking_timeout=0.1)
